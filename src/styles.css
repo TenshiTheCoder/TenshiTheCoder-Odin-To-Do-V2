@@ -1,0 +1,469 @@
+* {
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+button:hover {
+  cursor: pointer;
+}
+
+header {
+  display: flex;
+  flex-direction: row; /* horizontal instead of vertical */
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  padding: 0 1rem;
+  /* border-bottom: 1px solid black; */
+}
+
+/* Header Light Theme Styling */
+body.body-light header {
+  background-color: #dddbdbc5;
+}
+
+body.body-dark header {
+  background-color: #20232a;
+  color: white;
+}
+
+body.body-dark header select {
+  background-color: white;
+}
+
+body.body-dark {
+  background-color: #0f1115;
+}
+
+body.body-light header button, select {
+  background-color: #dbdbdb;
+}
+
+h1 {
+  padding-top: 8px;
+  text-shadow: 
+  0px 4px 3px rgba(0,0,0,0.4),
+  0px 8px 13px rgba(0,0,0,0.1),
+  0px 18px 23px rgba(0,0,0,0.1);
+
+  font-family: "Caveat", sans-serif;
+}
+
+.task-button,
+.clear-projects, 
+.theme-button {
+  height: 30px;           /* compact height */
+  min-width: 80px;        /* small but fits text */
+  max-width: 120px;       /* prevents stretching */
+  padding: 0 8px;         /* horizontal padding */
+  font-size: 13px;        /* slightly smaller font */
+  border-radius: 4px;     /* subtle rounding */
+  border: 1px solid #ccc;
+  background-color: #fff;
+  cursor: pointer;
+  text-align: center;
+}
+
+.task-button {
+  margin-left: auto;
+}
+
+.theme-button {
+  padding: 2px;
+  font-size: 12px;
+  border-radius: 25px;
+  font-family: "Varela Round", sans-serif;
+  background: none;
+  border: 1px solid black;
+}
+
+.main-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+/* Main Light-theme styling */
+body.body-light main {
+  background-color: white;
+}
+
+dialog {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  padding: 1.5rem;
+  border: 1px solid black;
+  border-radius: 8px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.title-input {
+  text-align: center;
+}
+
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.task-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.title-label, .description-label,
+.date-label, .time-label, .priority-label {
+  margin-bottom: 4px;
+  font-family: "Saira Condensed", sans-serif;
+  font-weight: 1000;
+} 
+
+#title-input, #description-input,
+#date-input, #time-input {
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+#time-input {
+  padding-left: 4px;
+}
+
+#description-input {
+  height: 50px;
+}
+
+label {
+  margin-bottom: 2px;
+}
+
+input, input::placeholder {
+  border: 1px solid black;
+  text-align: center;
+}
+
+.priority-div {
+  margin-bottom: 8px;
+}
+
+#priority-select {
+  background-color: white;
+}
+
+#priority-select option {
+  font-family: "Saira Condensed", sans-serif;
+  font-size: 14px;
+  color: black;
+}
+
+.submit-btn {
+  width: fit-content;
+  border-radius: 4px;
+  padding: 4px;
+  border: 1px solid black;
+  transition: 0.4s ease-in-out;
+  box-shadow: 2px 2px 2px black;
+  perspective: 10px;
+  font-family: "Saira Condensed", sans-serif;
+  margin-bottom: 8px;
+}
+
+.cancel-submit {
+  width: fit-content;
+  border-radius: 4px;
+  padding: 4px;
+  border: 1px solid black;
+  transition: 0.4s ease-in-out;
+  box-shadow: 2px 2px 2px black;
+  perspective: 10px;
+  font-family: "Saira Condensed", sans-serif;
+}
+
+.submit-div {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 220px;
+  min-height: 120px;
+  min-width: 180px;
+  max-width: 250px;
+  margin-top: 12px;
+  align-items: left;
+  padding: 10px;
+  box-shadow: rgba(0, 0, 0, 0.2) 0px 3px 8px;
+  border: 2px solid black;
+  border-radius: 8px;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.submit-div:hover .edit-btn,
+.submit-div:hover .delete-btn {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+body.body-dark .submit-div {
+  background: #171a21;
+  color: white;
+  border: 2px solid #2a2f3a;
+}
+
+.task-header,
+.sub-top {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 20px;
+}
+
+.header-center, .sub-head-center {
+  display: flex;
+  justify-content: center;  /* centers the whole block */
+  align-items: center;
+  width: 100%;
+  position: relative;  
+}
+
+.button-container,
+.sub-button-container {
+  position: absolute;
+  right: 10px;
+  display: flex;
+  gap: 10px;
+}
+
+.circle-checkbox {
+  display: inline-flex;
+  position: absolute;
+  left: 40%;
+  transform: translate(-110%, -50%);
+  top: 50%;
+  cursor: pointer;
+  color: blue;
+  transition: 0.25s ease-in-out;
+}
+
+.circle-checkbox .P0 {
+  color: inherit;
+}
+
+.circle-checkbox .P1 {
+  color: green;
+}
+
+.circle-checkbox .P2 {
+  color: yellow;
+}
+
+.circle-checkbox .P3 {
+  color: red;
+}
+
+.circle-checkbox input {
+  display: none;
+}
+
+.circle-checkbox .checkmark {
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  position: relative;
+}
+
+.circle-checkbox .checkmark::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  background: currentColor;
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.circle-checkbox:hover .checkmark::after {
+  opacity: 0.35;
+}
+
+.circle-checkbox input:checked + .checkmark::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  background: currentColor;
+  border-radius: 50%;
+  opacity: 1;
+}
+
+.task-title,
+.sub-title {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+
+  font-family: "Saira Condensed", sans-serif;
+  font-size: 1rem;
+  text-wrap: nowrap;
+  text-align: center;
+}
+
+.task-description, .sub-description {
+  font-size: 0.85rem;
+  font-family: "Arial", sans-serif;
+  line-height: 1.4;
+  text-align: center;
+  margin-bottom: 4px;
+}
+
+.date-display, .sub-date {
+  font-size: 16px;
+  margin-bottom: 4px;
+  font-family: "Saira Condensed", sans-serif;
+}
+
+.edit-btn, .delete-btn {
+  box-shadow: 0px 1px 3px grey;
+  border: none;
+  outline: none;
+  background: none;
+  background-color: white;
+  height: 20px;
+  width: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease-in-out;
+  margin: 0;
+}
+
+/* Sub Task styling */
+.sub-container {
+  border-top: 1px solid white;
+  padding-top: 4px;            /* space above first subtask */
+  width: 100%;                 /* make sure it stretches the parent */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.add-sub-task {
+  font-family: Arial;
+  padding: 0 8px;         /* horizontal padding */
+  font-size: 13px;        /* slightly smaller font */
+  border-radius: 4px;     /* subtle rounding */
+  border: 1px solid #ccc;
+  background-color: #fff;
+  cursor: pointer;
+  text-align: center;
+  margin-top: 4px;
+}
+
+footer {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 8vh;
+}
+
+body.body-light footer {
+  background-color: #dddbdbc5;
+  box-shadow: 0 -2px 5px 1px grey;
+}
+
+body.body-dark footer {
+  background-color: #20232a;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.my-name, .my-github {
+  margin: 10px;
+  display: block;
+  text-decoration: none;
+  text-align: center;
+  font-family: "Saira Condensed", Arial, Helvetica, sans-serif;
+  transition: 0.3s ease-in-out;
+}
+
+body.body-light footer .my-name,
+body.body-light footer .my-github {
+  color: black;
+}
+
+body.body-dark footer .my-name,
+body.body-dark footer .my-github {
+  color: white;
+}
+
+.my-github:hover {
+  transform: scale(1.1);
+  text-decoration: underline;
+}
+
+body footer .my-github:hover {
+  color: green;
+}
+
+/* Styling for the focus overlay */
+/* Hidden by default */
+/* Overlay */
+/* Overlay */
+#focus-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0,0,0,0.6);
+
+  opacity: 0;
+  pointer-events: none; /* disable interactions when hidden */
+  transition: opacity 0.3s ease; /* smooth fade in/out */
+  z-index: 9999;
+}
+
+/* Active overlay */
+#focus-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Modal content */
+#focus-content {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(255,255,255,0.08);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  backdrop-filter: blur(12px);
+  border-radius: 12px;
+  width: 600px;
+  max-height: 80vh;
+  padding: 2rem;
+  overflow-y: auto;
+
+  transform: scale(0.95);
+  opacity: 0;
+  transition: transform 0.3s ease, opacity 0.3s ease; /* smooth scale + fade */
+}
+
+/* Active content */
+#focus-overlay.active #focus-content {
+  transform: scale(1);
+  opacity: 1;
+}  
