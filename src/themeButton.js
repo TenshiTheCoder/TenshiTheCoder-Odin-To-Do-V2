@@ -3,6 +3,7 @@ export function themeSelect() {
   const headerContainer = document.querySelector(".header-container");
 
   const themeButton = document.createElement("select");
+  themeButton.name = "theme-select";
   themeButton.classList.add("theme-button");
 
   const lightTheme = document.createElement('option');

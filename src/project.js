@@ -311,12 +311,14 @@ function renderFormSubmit(titleInput, descriptionInput, dateInput, timeInput, id
   addSubTaskButton.classList = "add-sub-task";
 
   addSubTaskButton.addEventListener("click", (e) => {
-    const projectDiv = e.target.closest(".submit-div");
-    console.log("projectDiv: ", projectDiv);
-    const projectID = projectDiv.id;
-    console.log("Task ID is: ", projectID);
-    openSubTaskDialog(projectID);
-  })
+  const projectDiv = e.currentTarget.closest(".submit-div");
+  if (!projectDiv) return;
+
+  const projectID = projectDiv.id;
+  console.log("Opening sub-task dialog for project:", projectID);
+
+  openSubTaskDialog(projectID);
+});
 
   buttonContainer.append(editBtn, deleteBtn);
   headerCenter.append(completeLabel, taskTitle)
