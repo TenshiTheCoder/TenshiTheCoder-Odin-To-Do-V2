@@ -4,7 +4,7 @@ import { formatDate } from "./barrel";
 let currentEditSubTask = null;
 
 // Create edit + delete buttons for a sub-task
-function createSubTaskButtons(subTop, subTaskId) {
+function createSubTaskButtons(subTaskId) {
   const editBtn = document.createElement("button");
   editBtn.classList.add("edit-btn");
   editBtn.innerHTML = `<i class="fa-solid fa-pen"></i>`;
@@ -63,7 +63,7 @@ function createSubTaskButtons(subTop, subTaskId) {
   buttonContainer.append(editBtn, deleteBtn);
 
   // ✅ IMPORTANT: append LAST (fixes hover issues)
-  subTop.appendChild(buttonContainer);
+  return buttonContainer;
 }
 
 // Open dialog for creating or editing a sub-task
@@ -112,6 +112,9 @@ export function openSubTaskDialog(projectID, subTaskObject = null) {
   subTimeInput.type = "time";
   subTimeInput.id = "sub-time";
 
+  const priorityDiv = document.createElement("div");
+  priorityDiv.classList.add("priority-div");
+
   const priorityLabel = document.createElement("label");
   priorityLabel.textContent = "Priority:";
   priorityLabel.htmlFor = "priority-select";
@@ -126,9 +129,21 @@ export function openSubTaskDialog(projectID, subTaskObject = null) {
     prioritySelect.appendChild(option);
   });
 
+  priorityDiv.append(priorityLabel, prioritySelect);
+
   const submitButton = document.createElement("button");
   submitButton.type = "submit";
   submitButton.textContent = "Submit";
+  submitButton.classList.add("sub-submit");
+
+  const cancelSubmit = document.createElement("button");
+  cancelSubmit.type = "button";
+  cancelSubmit.textContent = "Cancel";
+  cancelSubmit.classList.add("cancel-submit");
+  
+  cancelSubmit.addEventListener("click", () => {
+    subTaskDialog.close();
+  })
 
   // --- Fill form if editing ---
   if (subTaskObject) {
@@ -151,14 +166,31 @@ export function openSubTaskDialog(projectID, subTaskObject = null) {
     projectDiv.dataset.projectId = projectIdNumber;
 
     if (currentEditSubTask) {
-      // Update existing
+      // update data
       currentEditSubTask.title = subTitleInput.value;
       currentEditSubTask.description = subDescInput.value;
       currentEditSubTask.date = subDateInput.value;
       currentEditSubTask.time = subTimeInput.value;
       currentEditSubTask.priority = prioritySelect.value;
-      currentEditSubTask = null;
-    } else {
+
+      // 🔥 update DOM directly
+      const subDiv = document.getElementById(String(currentEditSubTask.id));
+
+    if (subDiv) {
+      subDiv.querySelector(".sub-title").textContent = subTitleInput.value;
+      subDiv.querySelector(".sub-description").textContent = subDescInput.value;
+      subDiv.querySelector(".sub-date").textContent = formatDate(
+        subDateInput.value,
+        subTimeInput.value
+    );
+
+    const checkmark = subDiv.querySelector(".checkmark");
+    checkmark.classList.remove("P0","P1","P2","P3");
+    checkmark.classList.add(prioritySelect.value);
+  }
+
+  currentEditSubTask = null;
+} else {
       // Create new
       const subTask = {
         id: Date.now(),
@@ -181,8 +213,8 @@ export function openSubTaskDialog(projectID, subTaskObject = null) {
     subDescLabel, subDescInput,
     subDateLabel, subDateInput,
     subTimeLabel, subTimeInput,
-    priorityLabel, prioritySelect,
-    submitButton
+    priorityDiv,
+    submitButton, cancelSubmit
   );
 
   subTaskDialog.appendChild(subTaskForm);
@@ -209,71 +241,79 @@ export function renderSubTasks(projectID, subTasks, parentProjectId) {
   subContainer.innerHTML = "";
 
   subTasks.forEach(sub => {
-    const subDiv = document.createElement("div");
-    subDiv.classList.add("sub-div");
-    subDiv.id = String(sub.id);
+  // ---------- Create main sub-task container ----------
+  const subDiv = document.createElement("div");
+  subDiv.classList.add("sub-div");
+  subDiv.id = String(sub.id);
 
-    const subTop = document.createElement("div");
-    subTop.classList.add("sub-top");
+  // ---------- Top header of sub-task ----------
+  const subTop = document.createElement("div");
+  subTop.classList.add("sub-top");
 
-    const subTopCenter = document.createElement("div");
-    subTopCenter.classList.add("sub-head-center");
+  // Center part: checkbox + title
+  const subTopCenter = document.createElement("div");
+  subTopCenter.classList.add("sub-head-center");
 
-    const subCompleteLabel = document.createElement("label");
-    subCompleteLabel.classList.add("circle-checkbox");
+  const subCompleteLabel = document.createElement("label");
+  subCompleteLabel.classList.add("circle-checkbox");
 
-    const subCompletionBtn = document.createElement("input");
-    subCompletionBtn.type = "checkbox";
-    subCompletionBtn.checked = false;
+  const subCompletionBtn = document.createElement("input");
+  subCompletionBtn.type = "checkbox";
+  subCompletionBtn.checked = false;
 
-    const checkmarkSpan = document.createElement("span");
-    checkmarkSpan.classList.add("checkmark");
+  const checkmarkSpan = document.createElement("span");
+  checkmarkSpan.classList.add("checkmark");
 
-    subCompleteLabel.append(subCompletionBtn, checkmarkSpan);
+  // Apply priority class if exists
+  if (sub.priority) {
+    checkmarkSpan.classList.remove("P0", "P1", "P2", "P3");
+    checkmarkSpan.classList.add(sub.priority);
+  }
 
-    if (sub.priority) {
-      checkmarkSpan.classList.remove("P0","P1","P2","P3");
-      checkmarkSpan.classList.add(sub.priority);
-      console.log(checkmarkSpan.classList);
-    }
+  subCompleteLabel.append(subCompletionBtn, checkmarkSpan);
 
-    subCompletionBtn.addEventListener("change", () => {
-      if (!subCompletionBtn.checked) return;
+  // Sub-task title
+  const subTitleText = document.createElement("h3");
+  subTitleText.textContent = sub.title;
+  subTitleText.classList.add("sub-title");
 
-      const currentSubDiv = subCompletionBtn.closest(".sub-div");
-      const subTaskId = parseInt(subDiv.id, 10);
-      currentSubDiv.remove();
+  subTopCenter.append(subCompleteLabel, subTitleText);
 
-      const projectId = parentProjectId;
-      const project = projectsArray.find(p => p.id === projectId);
-      project.subTasks = project.subTasks.filter(st => st.id !== subTaskId);
-      localStorage.setItem("projects", JSON.stringify(projectsArray));
-    });
+  // ---------- Right-side buttons ----------
+  const buttonContainer = createSubTaskButtons(subDiv.id); // returns container div
+  subTop.append(subTopCenter, buttonContainer);
 
-    const subTitleText = document.createElement("h3");
-    subTitleText.textContent = sub.title;
-    subTitleText.classList.add("sub-title");
+  // ---------- Checkbox behavior ----------
+  subCompletionBtn.addEventListener("change", () => {
+    if (!subCompletionBtn.checked) return;
 
-    createSubTaskButtons(subTop, subDiv.id);
-    subTopCenter.append(subCompleteLabel, subTitleText);
-    subTop.append(subTopCenter);
+    const currentSubDiv = subCompletionBtn.closest(".sub-div");
+    const subTaskId = parseInt(subDiv.id, 10);
+    currentSubDiv.remove();
 
-    const subDescText = document.createElement("p");
-    subDescText.textContent = sub.description;
-    subDescText.classList.add("sub-description");
-
-    const subDateDisplay = document.createElement("p");
-    subDateDisplay.classList.add("sub-date");
-    subDateDisplay.textContent = formatDate(sub.date, sub.time);
-
-
-    subDiv.append(subTop, subDescText, subDateDisplay);
-    subContainer.append(subDiv);
-
-    const addSubTaskButton = projectContainer.querySelector(".add-sub-task");
-    if (addSubTaskButton) {
-      addSubTaskButton.remove();
-      subContainer.appendChild(addSubTaskButton);
-    }
+    const projectId = parentProjectId;
+    const project = projectsArray.find(p => p.id === projectId);
+    project.subTasks = project.subTasks.filter(st => st.id !== subTaskId);
+    localStorage.setItem("projects", JSON.stringify(projectsArray));
   });
-}
+
+  // ---------- Description and date ----------
+  const subDescText = document.createElement("p");
+  subDescText.textContent = sub.description;
+  subDescText.classList.add("sub-description");
+
+  const subDateDisplay = document.createElement("p");
+  subDateDisplay.classList.add("sub-date");
+  subDateDisplay.textContent = formatDate(sub.date, sub.time);
+
+  // ---------- Append everything ----------
+  subDiv.append(subTop, subDescText, subDateDisplay);
+  subContainer.append(subDiv);
+
+  // ---------- Keep the "Add Sub-Task" button at the bottom ----------
+  const addSubTaskButton = projectContainer.querySelector(".add-sub-task");
+  if (addSubTaskButton) {
+    addSubTaskButton.remove();
+    subContainer.appendChild(addSubTaskButton);
+  }
+})};

@@ -388,7 +388,9 @@ function openFocus(projectID) {
 
   // Move project into overlay
   content.innerHTML = "";
-  content.appendChild(projectElement);
+
+  const clone = projectElement.cloneNode(true);
+  content.appendChild(clone);
 
   overlay.classList.add("active");
 }
@@ -397,23 +399,10 @@ function closeFocus() {
   const overlay = document.getElementById("focus-overlay");
   const content = document.getElementById("focus-content");
 
-  if (!lastParent) return;
-
-  const projectElement = content.firstElementChild;
-  if (!projectElement) return;
-
-  // Restore to original location
-  if (lastSibling) {
-    lastParent.insertBefore(projectElement, lastSibling);
-  } else {
-    lastParent.appendChild(projectElement);
-  }
+  // 🔥 just remove the clone
+  content.innerHTML = "";
 
   overlay.classList.remove("active");
-
-  // Reset temp storage
-  lastParent = null;
-  lastSibling = null;
 }
 
 // Open focus on click

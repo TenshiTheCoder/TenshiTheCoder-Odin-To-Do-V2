@@ -19,8 +19,7 @@ header {
   align-items: center;
   justify-content: flex-start;
   gap: 10px;
-  padding: 0 1rem;
-  /* border-bottom: 1px solid black; */
+  padding: 5px 1rem;
 }
 
 /* Header Light Theme Styling */
@@ -89,7 +88,7 @@ h1 {
   justify-content: center;
   align-items: flex-start;
   gap: 1rem;
-  padding: 1rem;
+  padding: 1rem 1rem 8rem 1rem;
 }
 
 /* Main Light-theme styling */
@@ -135,13 +134,9 @@ dialog::backdrop {
   font-weight: 1000;
 } 
 
-.time-label, .sub-time-label {
-  margin-top: 8px;
-}
-
 #title-input, #sub-title-input, #description-input,
-#sub-desc, #date-input, #sub-date-input, 
-#time-input, #sub-time-input {
+#sub-desc, #date-input, #sub-date, 
+#time-input, #sub-time {
   margin-bottom: 12px;
   text-align: center;
 }
@@ -160,7 +155,7 @@ input, input::placeholder {
 }
 
 .priority-div {
-  margin-bottom: 8px;
+  margin-bottom: 4px;
 }
 
 #priority-select {
@@ -173,7 +168,7 @@ input, input::placeholder {
   color: black;
 }
 
-.submit-btn {
+.submit-btn, .sub-submit {
   width: fit-content;
   border-radius: 4px;
   padding: 4px;
@@ -183,6 +178,10 @@ input, input::placeholder {
   perspective: 10px;
   font-family: "Saira Condensed", sans-serif;
   margin-bottom: 8px;
+}
+
+.sub-submit {
+  margin-top: 8px;
 }
 
 .cancel-submit {
@@ -213,6 +212,10 @@ input, input::placeholder {
   align-items: center;
 }
 
+.sub-div {
+  border-top: 1px solid white;
+}
+
 .submit-div:hover .edit-btn,
 .submit-div:hover .delete-btn,
 .sub-div:hover .edit-btn,
@@ -227,13 +230,16 @@ body.body-dark .submit-div {
   border: 2px solid #2a2f3a;
 }
 
-.task-header,
-.sub-top {
+.task-header, .sub-top {
   position: relative;
   display: flex;
   align-items: center;
   width: 100%;
   min-height: 20px;
+}
+
+.sub-top {
+  padding: 0.5rem 1rem;
 }
 
 .header-center, .sub-head-center {
@@ -244,8 +250,8 @@ body.body-dark .submit-div {
   position: relative;  
 }
 
-.sub-head-center {
-  
+.sub-head-center { 
+  margin-right: 32px;
 }
 
 .button-container,
@@ -259,12 +265,19 @@ body.body-dark .submit-div {
 .circle-checkbox {
   display: inline-flex;
   position: absolute;
-  left: 40%;
   transform: translate(-110%, -50%);
   top: 50%;
   cursor: pointer;
   color: blue;
   transition: 0.25s ease-in-out;
+}
+
+.task-header .circle-checkbox {
+  left: 35%;
+}
+
+.sub-top .circle-checkbox {
+  left: 30%;
 }
 
 .circle-checkbox .P0 {
@@ -360,7 +373,6 @@ body.body-dark .submit-div {
 
 /* Sub Task styling */
 .sub-container {
-  border-top: 1px solid white;
   padding-top: 4px;            /* space above first subtask */
   width: 100%;                 /* make sure it stretches the parent */
   display: flex;
@@ -427,10 +439,6 @@ body footer .my-github:hover {
   color: green;
 }
 
-/* Styling for the focus overlay */
-/* Hidden by default */
-/* Overlay */
-/* Overlay */
 #focus-overlay {
   position: fixed;
   inset: 0;
